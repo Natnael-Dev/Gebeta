@@ -4,28 +4,28 @@ Each acceptance criterion in [prd.md](prd.md) maps to a check here. A check coun
 
 ## Current baseline (verified 2026-11-29)
 
-| Check | Command | Result |
-|---|---|---|
-| Format | `pnpm run format:check` | exit 0 |
-| Typecheck | `pnpm run typecheck` | exit 0 |
-| Unit tests | `pnpm test` | exit 0, 24 pass |
-| Build | `pnpm run build` | exit 0 |
+| Check        | Command                      | Result                        |
+| ------------ | ---------------------------- | ----------------------------- |
+| Format       | `pnpm run format:check`      | exit 0                        |
+| Typecheck    | `pnpm run typecheck`         | exit 0                        |
+| Unit tests   | `pnpm test`                  | exit 0, 24 pass               |
+| Build        | `pnpm run build`             | exit 0                        |
 | Android sync | `pnpm exec cap sync android` | exit 1 (no `android/` folder) |
 
 CI runs the first four; it does not run Android or browser tests.
 
 ## Test layers
 
-| Layer | Scope | Tool | Where |
-|---|---|---|---|
-| Unit | Domain: cart totals, promo (removed), order stages, validation, storage sanitising | node test (current) | `tests/` |
-| Store and repositories | Place order, cancel, pending detection (`hasPendingWrites`), idempotent write | Node test with Firebase emulator or mocked repository | `tests/` (new) |
-| Security rules | Create, read, update, delete by owner and non-owner | Firebase emulator, rules unit tests | `firebase/` (new) |
-| Component | Not added in v1 (D-26). Forms are checked in the device run. | none | none |
-| Browser end-to-end | Not added in v1. The device checklist below covers the same flows. | none | none |
-| Device | Android APK on emulator or phone | Manual with checklist, screenshots | notes in release |
-| Accessibility | Touch target size, contrast, labels | Manual check + browser devtools audit | notes in release |
-| Localisation | EN and AM key parity, no missing keys on screen | Unit test (key sets) + screenshot check | `tests/` |
+| Layer                  | Scope                                                                              | Tool                                                  | Where             |
+| ---------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------- | ----------------- |
+| Unit                   | Domain: cart totals, promo (removed), order stages, validation, storage sanitising | node test (current)                                   | `tests/`          |
+| Store and repositories | Place order, cancel, pending detection (`hasPendingWrites`), idempotent write      | Node test with Firebase emulator or mocked repository | `tests/` (new)    |
+| Security rules         | Create, read, update, delete by owner and non-owner                                | Firebase emulator, rules unit tests                   | `firebase/` (new) |
+| Component              | Not added in v1 (D-26). Forms are checked in the device run.                       | none                                                  | none              |
+| Browser end-to-end     | Not added in v1. The device checklist below covers the same flows.                 | none                                                  | none              |
+| Device                 | Android APK on emulator or phone                                                   | Manual with checklist, screenshots                    | notes in release  |
+| Accessibility          | Touch target size, contrast, labels                                                | Manual check + browser devtools audit                 | notes in release  |
+| Localisation           | EN and AM key parity, no missing keys on screen                                    | Unit test (key sets) + screenshot check               | `tests/`          |
 
 ## Acceptance scenarios
 

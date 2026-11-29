@@ -19,16 +19,16 @@ flowchart LR
   Seed[Bundled demo kitchens JSON] --> UI
 ```
 
-| Component | Responsibility |
-|---|---|
-| React screens (`src/screens`) | Render and collect input. No direct Firebase calls. |
-| Store (`src/store.ts`) | Holds session, cart, orders in view; calls repositories. Split later to reduce its 1188-line size. |
-| Domain (`src/domain`) | Pure cart math, validation, order stage logic. Already tested. |
-| Auth repository | Wraps Firebase Auth. |
-| Order repository | Writes orders with idempotency key; reads orders; cancels. Wraps Firestore. |
-| Catalogue | Bundled seed kitchens and menus (demo). No network. |
-| Pending orders | Firestore offline cache only; UI reads `hasPendingWrites` (D-22 option 1). No custom queue. |
-| Native bridge (`src/native.ts`) | Haptics, notifications, back button, keyboard. Existing. |
+| Component                       | Responsibility                                                                                     |
+| ------------------------------- | -------------------------------------------------------------------------------------------------- |
+| React screens (`src/screens`)   | Render and collect input. No direct Firebase calls.                                                |
+| Store (`src/store.ts`)          | Holds session, cart, orders in view; calls repositories. Split later to reduce its 1188-line size. |
+| Domain (`src/domain`)           | Pure cart math, validation, order stage logic. Already tested.                                     |
+| Auth repository                 | Wraps Firebase Auth.                                                                               |
+| Order repository                | Writes orders with idempotency key; reads orders; cancels. Wraps Firestore.                        |
+| Catalogue                       | Bundled seed kitchens and menus (demo). No network.                                                |
+| Pending orders                  | Firestore offline cache only; UI reads `hasPendingWrites` (D-22 option 1). No custom queue.        |
+| Native bridge (`src/native.ts`) | Haptics, notifications, back button, keyboard. Existing.                                           |
 
 ## Frontend and backend boundary
 
@@ -64,12 +64,12 @@ Idempotency: the order document id is generated on the device (`orderId`) and is
 
 ## Local storage
 
-| Data | Where | Why |
-|---|---|---|
-| Orders, cart, addresses | Firestore (with IndexedDB offline cache) | Shared across devices; offline writes queued. |
-| Session | Firebase Auth persistence (default local) | Standard. |
-| UI preferences (language, last tab) | `localStorage` | Small, not personal. |
-| Prototype data `gebeta.state.v1` | Read once for migration check, then ignored (D-16) | Discarded. |
+| Data                                | Where                                              | Why                                           |
+| ----------------------------------- | -------------------------------------------------- | --------------------------------------------- |
+| Orders, cart, addresses             | Firestore (with IndexedDB offline cache)           | Shared across devices; offline writes queued. |
+| Session                             | Firebase Auth persistence (default local)          | Standard.                                     |
+| UI preferences (language, last tab) | `localStorage`                                     | Small, not personal.                          |
+| Prototype data `gebeta.state.v1`    | Read once for migration check, then ignored (D-16) | Discarded.                                    |
 
 ## Synchronisation
 
@@ -102,11 +102,11 @@ Simulated only. The payment step is a UI component that writes `paymentMethod: "
 
 ## Failure handling
 
-| Failure | Behaviour |
-|---|---|
-| No network at checkout | Order saved as pending in cache; UI shows pending. |
-| Firebase Auth error | Show error text; do not enter the app. |
-| Firestore permission denied | Show "Could not save order. Try again." and keep the cart. |
+| Failure                                  | Behaviour                                                         |
+| ---------------------------------------- | ----------------------------------------------------------------- |
+| No network at checkout                   | Order saved as pending in cache; UI shows pending.                |
+| Firebase Auth error                      | Show error text; do not enter the app.                            |
+| Firestore permission denied              | Show "Could not save order. Try again." and keep the cart.        |
 | Simulated timer interrupted (app closed) | On next open, status recomputed from `placedAt` and elapsed time. |
 
 ## Deployment shape

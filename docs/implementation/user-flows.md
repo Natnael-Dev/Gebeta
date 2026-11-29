@@ -43,6 +43,7 @@ flowchart TD
 ```
 
 Errors:
+
 - Empty address: field error, no submit.
 - Totals changed after cart edit: totals recomputed before submit.
 - Permission denied on write: stays on checkout, cart kept, message shown.
@@ -67,13 +68,13 @@ Profile → edit name and phone (validation, Save) → Sign out (confirmation). 
 
 ## Offline and recovery paths (v1)
 
-| Situation | What the user sees | Recovery |
-|---|---|---|
-| Offline on home | Catalogue still works (bundled). Banner "You are offline". | None needed. |
-| Offline at checkout | Order shows "Pending, will send when online". | Automatic on reconnect. |
-| App killed with pending order | On next open, pending order listed with "Pending". | Automatic on reconnect. |
-| Sign-in fails offline | "Check your connection and try again." | Retry. |
-| Permission denied | "Could not save. Sign in again." | Sign in. |
+| Situation                     | What the user sees                                         | Recovery                |
+| ----------------------------- | ---------------------------------------------------------- | ----------------------- |
+| Offline on home               | Catalogue still works (bundled). Banner "You are offline". | None needed.            |
+| Offline at checkout           | Order shows "Pending, will send when online".              | Automatic on reconnect. |
+| App killed with pending order | On next open, pending order listed with "Pending".         | Automatic on reconnect. |
+| Sign-in fails offline         | "Check your connection and try again."                     | Retry.                  |
+| Permission denied             | "Could not save. Sign in again."                           | Sign in.                |
 
 ## Notifications (v1)
 

@@ -4,19 +4,19 @@ This is a course demo with simulated payments and no real users. The controls be
 
 ## Threats relevant to v1
 
-| Threat | Where | v1 control | Residual risk |
-|---|---|---|---|
-| Account takeover by weak password | Sign-in | Firebase Auth; app requires 8+ characters | Medium; no MFA |
-| Reading another customer's orders | Firestore | Rules: `customerId == request.auth.uid` | Low if rules are tested |
-| Forged order totals | Order write | `pricingVerified: false` flag; no server check (D-21) | High for real money; accepted for demo |
-| Fake order history shown as real | UI | Seed history removed; "Simulated" labels | Low |
-| Simulated payment mistaken for real | Payment step | Visible label; no card data stored | Low |
-| Card data leak | Payment form | Card number, CVC never stored or sent; only brand and last 4 kept (prototype behaviour) | Low; keep the form only if it stays this way |
-| Personal data in seed defaults | Profile | Replace with placeholders (D-14) | Removed after task 2 |
-| Secrets in repo | Firebase config | Firebase web config is public by design; no service account keys in repo | Low; never commit admin keys |
-| Malicious image URL | Media | `sanitizeMediaUrl` exists in prototype | Low |
-| Local data exposure on shared device | localStorage, IndexedDB | Sign-out clears cart and cache; no card data | Medium |
-| Abuse: account spam | Sign-up | Firebase Auth rate limit; no captcha | Medium |
+| Threat                               | Where                   | v1 control                                                                              | Residual risk                                |
+| ------------------------------------ | ----------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Account takeover by weak password    | Sign-in                 | Firebase Auth; app requires 8+ characters                                               | Medium; no MFA                               |
+| Reading another customer's orders    | Firestore               | Rules: `customerId == request.auth.uid`                                                 | Low if rules are tested                      |
+| Forged order totals                  | Order write             | `pricingVerified: false` flag; no server check (D-21)                                   | High for real money; accepted for demo       |
+| Fake order history shown as real     | UI                      | Seed history removed; "Simulated" labels                                                | Low                                          |
+| Simulated payment mistaken for real  | Payment step            | Visible label; no card data stored                                                      | Low                                          |
+| Card data leak                       | Payment form            | Card number, CVC never stored or sent; only brand and last 4 kept (prototype behaviour) | Low; keep the form only if it stays this way |
+| Personal data in seed defaults       | Profile                 | Replace with placeholders (D-14)                                                        | Removed after task 2                         |
+| Secrets in repo                      | Firebase config         | Firebase web config is public by design; no service account keys in repo                | Low; never commit admin keys                 |
+| Malicious image URL                  | Media                   | `sanitizeMediaUrl` exists in prototype                                                  | Low                                          |
+| Local data exposure on shared device | localStorage, IndexedDB | Sign-out clears cart and cache; no card data                                            | Medium                                       |
+| Abuse: account spam                  | Sign-up                 | Firebase Auth rate limit; no captcha                                                    | Medium                                       |
 
 ## Access rules (Firestore security rules, summary)
 

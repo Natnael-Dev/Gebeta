@@ -8,35 +8,35 @@ Priority: P1 = blocks the demo or misleads the user; P2 = noticeable quality iss
 
 ## Screen-by-screen
 
-| Screen | Purpose | Current problems (evidence) | Recommendation | Priority |
-|---|---|---|---|---|
-| Splash | Brand intro | Auto-advances after 900 ms (`AuthScreens.tsx:37`). Fine on native. | Keep, shorten. | P3 |
-| Welcome | Entry and language choice | Six language chips at small size; chips are tiny tap targets (about 28 px tall, seen in walk). | Keep; enlarge chips to 44 px; keep only EN and AM visible for demo. | P2 |
-| Onboarding slides | Intro | Multi-step with fixed copy; no skip for returning users except replay. | Remove for v1 or merge into welcome. | P2 |
-| Sign in | Email and password | Accepts any credentials (fake success). Social buttons do nothing. | Real Firebase check; remove social buttons; keep Forgot password only if reset is implemented. | P1 |
-| Sign up | Create account | Creates nothing; goes to OTP. | Real account; remove OTP. | P1 |
-| OTP | Code entry | Any 4 digits accepted; copy says "quick demo verify". | Remove from v1. | P1 |
-| Reset password | Set new password | Shows success, changes nothing. | Remove or implement with Firebase reset email. | P1 |
-| Location (address setup) | Choose address | Map and search exist; GPS optional. | Text address only (D-18); remove map. | P2 |
-| Home | Discovery | Hero campaign, cuisine chips, "The Gursha Edit" card, search. Dense; header text overlaps toast in the walk. | Keep list and search; remove campaign hero or make it a plain banner labelled demo. | P2 |
-| Explore | Filters and sort | Filter sheet, sort and price; works locally. | Keep basic filter (cuisine); drop price slider if it adds little. | P3 |
-| Kitchen (restaurant) | Menu | Demo content without label. | Add "Demo kitchen" label. | P1 |
-| Dish detail | Customise and add | Choice, extras, note, quantity; works. | Keep. | P3 |
-| Bag (cart) | Review items | Single-kitchen rule works. | Keep; show subtotal only until checkout. | P3 |
-| Addresses / delivery | Choose address and timing | Scheduled delivery and saved list. | Reduce to one address text field; remove scheduling. | P2 |
-| Payments | Choose payment | Wallet logos, card add form. | Keep one "Simulated payment" option with label. | P2 |
-| Checkout | Confirm order | Totals; fine print says prices are in ETB. "Prototype" wording. | Keep totals; add pricing note "not server-verified" (D-21) and simulation label. | P1 |
-| Confirmation | Order placed | Works with fake success. | Show "Pending" when offline. | P1 |
-| Tracking | Status | Stage list with timer. Hold-to-cancel. | Keep timer; add "Simulated" label on every status; keep cancel. | P1 |
-| Orders history | List | Seeded fake orders present. | Remove seed; show real and pending orders only. | P1 |
-| Order detail | Detail | Shows seeded items and ratings. | Keep fields; remove rating for v1. | P2 |
-| Favourites | Saved items | Two defaults. | Postpone. | P3 |
-| Profile | Account | Pre-filled personal name, email, phone. | Replace defaults (D-14). | P1 |
-| Saved addresses / cards | Manage | Multi-address and card list. | Reduce to one address; keep simulated card list only if payment shows it. | P2 |
-| Gebeta Club | Loyalty | Derived tiers; no real points. | Remove for v1. | P2 |
-| Notifications settings | Toggles | Toggles store preferences only. | Keep order notification toggle; remove others. | P3 |
-| Help and support chat | Help | Canned replies; "simulated" hint. | Replace with a static help page and a note; remove chat. | P1 |
-| Report issue | Feedback | Form only; sends nothing. | Remove or label "not sent in demo". | P2 |
+| Screen                   | Purpose                   | Current problems (evidence)                                                                                  | Recommendation                                                                                 | Priority |
+| ------------------------ | ------------------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- | -------- |
+| Splash                   | Brand intro               | Auto-advances after 900 ms (`AuthScreens.tsx:37`). Fine on native.                                           | Keep, shorten.                                                                                 | P3       |
+| Welcome                  | Entry and language choice | Six language chips at small size; chips are tiny tap targets (about 28 px tall, seen in walk).               | Keep; enlarge chips to 44 px; keep only EN and AM visible for demo.                            | P2       |
+| Onboarding slides        | Intro                     | Multi-step with fixed copy; no skip for returning users except replay.                                       | Remove for v1 or merge into welcome.                                                           | P2       |
+| Sign in                  | Email and password        | Accepts any credentials (fake success). Social buttons do nothing.                                           | Real Firebase check; remove social buttons; keep Forgot password only if reset is implemented. | P1       |
+| Sign up                  | Create account            | Creates nothing; goes to OTP.                                                                                | Real account; remove OTP.                                                                      | P1       |
+| OTP                      | Code entry                | Any 4 digits accepted; copy says "quick demo verify".                                                        | Remove from v1.                                                                                | P1       |
+| Reset password           | Set new password          | Shows success, changes nothing.                                                                              | Remove or implement with Firebase reset email.                                                 | P1       |
+| Location (address setup) | Choose address            | Map and search exist; GPS optional.                                                                          | Text address only (D-18); remove map.                                                          | P2       |
+| Home                     | Discovery                 | Hero campaign, cuisine chips, "The Gursha Edit" card, search. Dense; header text overlaps toast in the walk. | Keep list and search; remove campaign hero or make it a plain banner labelled demo.            | P2       |
+| Explore                  | Filters and sort          | Filter sheet, sort and price; works locally.                                                                 | Keep basic filter (cuisine); drop price slider if it adds little.                              | P3       |
+| Kitchen (restaurant)     | Menu                      | Demo content without label.                                                                                  | Add "Demo kitchen" label.                                                                      | P1       |
+| Dish detail              | Customise and add         | Choice, extras, note, quantity; works.                                                                       | Keep.                                                                                          | P3       |
+| Bag (cart)               | Review items              | Single-kitchen rule works.                                                                                   | Keep; show subtotal only until checkout.                                                       | P3       |
+| Addresses / delivery     | Choose address and timing | Scheduled delivery and saved list.                                                                           | Reduce to one address text field; remove scheduling.                                           | P2       |
+| Payments                 | Choose payment            | Wallet logos, card add form.                                                                                 | Keep one "Simulated payment" option with label.                                                | P2       |
+| Checkout                 | Confirm order             | Totals; fine print says prices are in ETB. "Prototype" wording.                                              | Keep totals; add pricing note "not server-verified" (D-21) and simulation label.               | P1       |
+| Confirmation             | Order placed              | Works with fake success.                                                                                     | Show "Pending" when offline.                                                                   | P1       |
+| Tracking                 | Status                    | Stage list with timer. Hold-to-cancel.                                                                       | Keep timer; add "Simulated" label on every status; keep cancel.                                | P1       |
+| Orders history           | List                      | Seeded fake orders present.                                                                                  | Remove seed; show real and pending orders only.                                                | P1       |
+| Order detail             | Detail                    | Shows seeded items and ratings.                                                                              | Keep fields; remove rating for v1.                                                             | P2       |
+| Favourites               | Saved items               | Two defaults.                                                                                                | Postpone.                                                                                      | P3       |
+| Profile                  | Account                   | Pre-filled personal name, email, phone.                                                                      | Replace defaults (D-14).                                                                       | P1       |
+| Saved addresses / cards  | Manage                    | Multi-address and card list.                                                                                 | Reduce to one address; keep simulated card list only if payment shows it.                      | P2       |
+| Gebeta Club              | Loyalty                   | Derived tiers; no real points.                                                                               | Remove for v1.                                                                                 | P2       |
+| Notifications settings   | Toggles                   | Toggles store preferences only.                                                                              | Keep order notification toggle; remove others.                                                 | P3       |
+| Help and support chat    | Help                      | Canned replies; "simulated" hint.                                                                            | Replace with a static help page and a note; remove chat.                                       | P1       |
+| Report issue             | Feedback                  | Form only; sends nothing.                                                                                    | Remove or label "not sent in demo".                                                            | P2       |
 
 ## Interaction and feedback
 

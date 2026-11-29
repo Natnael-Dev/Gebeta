@@ -23,12 +23,12 @@ Customers sign in with email and password (Firebase Auth). They browse seven dem
 
 ## Status
 
-| Item | Status |
-|---|---|
-| Baseline | `Gebeta-web` (approved) |
-| Course rule | Hybrid app accepted in writing (your statement; document not seen) |
-| Scope | Course project; customers only; no real payments |
-| Implementation | **Not started.** Waiting for your go-ahead |
+| Item                | Status                                                                            |
+| ------------------- | --------------------------------------------------------------------------------- |
+| Baseline            | `Gebeta-web` (approved)                                                           |
+| Course rule         | Hybrid app accepted in writing (your statement; document not seen)                |
+| Scope               | Course project; customers only; no real payments                                  |
+| Implementation      | **Not started.** Waiting for your go-ahead                                        |
 | Open (non-blocking) | D-20 team size, due dates, format; D-27 stage names; D-28 hosting; D-29 retention |
 
 ## Code budget (estimate)

@@ -4,13 +4,13 @@ Approved plan (2026-11-30). No feature flags (D-26): this is a demo build, and r
 
 ## From prototype to v1
 
-| Step | Change | Data impact | Rollback |
-|---|---|---|---|
-| 1 | Phase 0 (T-01 to T-06): empty profile, no seed orders, cut screens removed, simulated labels, social and OTP removed | Prototype local data is discarded at first sign-in (see below) | git revert of the phase commit |
-| 2 | Phase 1 (T-07 to T-11): Firebase project, `firebase.ts`, rules and rules tests, auth module wired to sign-in and sign-up | Accounts created in Firebase; no prototype data copied | git revert; disable sign-in by reverting the auth commit |
-| 3 | Phase 2 (T-12 to T-20): orders module, checkout, status screen, Orders tab, notification | Orders written only to Firestore; none to local storage | git revert of the phase commit; orders already written stay in Firestore and can be deleted in the console |
-| 4 | Phase 3 (T-21 to T-24): profile, polish, Tailwind removal if unused, tests | None | git revert |
-| 5 | Phase 4 (T-25 to T-28): Android project, APK, device run, demo checklist | None | Delete `android/` if the build breaks; the web build still works |
+| Step | Change                                                                                                                   | Data impact                                                    | Rollback                                                                                                   |
+| ---- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| 1    | Phase 0 (T-01 to T-06): empty profile, no seed orders, cut screens removed, simulated labels, social and OTP removed     | Prototype local data is discarded at first sign-in (see below) | git revert of the phase commit                                                                             |
+| 2    | Phase 1 (T-07 to T-11): Firebase project, `firebase.ts`, rules and rules tests, auth module wired to sign-in and sign-up | Accounts created in Firebase; no prototype data copied         | git revert; disable sign-in by reverting the auth commit                                                   |
+| 3    | Phase 2 (T-12 to T-20): orders module, checkout, status screen, Orders tab, notification                                 | Orders written only to Firestore; none to local storage        | git revert of the phase commit; orders already written stay in Firestore and can be deleted in the console |
+| 4    | Phase 3 (T-21 to T-24): profile, polish, Tailwind removal if unused, tests                                               | None                                                           | git revert                                                                                                 |
+| 5    | Phase 4 (T-25 to T-28): Android project, APK, device run, demo checklist                                                 | None                                                           | Delete `android/` if the build breaks; the web build still works                                           |
 
 ## Local data handling (D-16)
 
@@ -41,12 +41,12 @@ Team size, due dates and submission format are needed before the demo is booked.
 
 ## Rollback options
 
-| Situation | Action |
-|---|---|
+| Situation                       | Action                                                                               |
+| ------------------------------- | ------------------------------------------------------------------------------------ |
 | Firebase outage during the demo | Show the Pending state; explain the outage; the simulated timer still works offline. |
-| Rules reject valid writes | Revert `firebase/firestore.rules` to the last tested version (kept in git). |
-| Android build fails | Demo in the browser; document the failure in the release notes. |
-| Free-tier limit reached | Stop writes in the console; demo the offline flow; say so on screen. |
+| Rules reject valid writes       | Revert `firebase/firestore.rules` to the last tested version (kept in git).          |
+| Android build fails             | Demo in the browser; document the failure in the release notes.                      |
+| Free-tier limit reached         | Stop writes in the console; demo the offline flow; say so on screen.                 |
 
 ## Known release blockers
 
